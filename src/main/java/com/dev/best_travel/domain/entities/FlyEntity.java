@@ -2,12 +2,21 @@ package com.dev.best_travel.domain.entities;
 
 import com.dev.best_travel.util.Airline;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.util.List;
 
 @Entity(name = "fly")
 @Table(name = "fly")
+@NoArgsConstructor
+@AllArgsConstructor
+@Data
+@Builder
 public class FlyEntity implements Serializable {
 
     @Id
@@ -38,4 +47,12 @@ public class FlyEntity implements Serializable {
     @Enumerated(EnumType.STRING)
     @Column
     private Airline airline;
+
+    @OneToMany(
+            mappedBy = "fly",
+            cascade = CascadeType.ALL,
+            fetch = FetchType.LAZY,
+            orphanRemoval = true
+    )
+    private List<TicketEntity> tickets;
 }
