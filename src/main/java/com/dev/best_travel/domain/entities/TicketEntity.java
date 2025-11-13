@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity(name = "ticket")
@@ -20,9 +21,9 @@ public class TicketEntity implements Serializable {
     @Id
     private UUID id;
     @Column(name = "departure_date")
-    private LocalDate departureDate;
+    private LocalDateTime departureDate;
     @Column(name = "arrival_date")
-    private LocalDate arrivalDate;
+    private LocalDateTime arrivalDate;
     @Column(name = "purchase_date")
     private LocalDate purchaseDate;
     private BigDecimal price;
